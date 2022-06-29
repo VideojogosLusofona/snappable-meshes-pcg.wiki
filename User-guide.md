@@ -1,4 +1,4 @@
-# User guide
+## Overview
 
 The designer workflow is divided into roughly three parts:
 
@@ -34,3 +34,34 @@ the designer can define the dimension of NPCs and/or players navigating the map,
 well as the number of navigation points used for determining the navigation metrics.
 
 ![Parameters UI](https://user-images.githubusercontent.com/3018963/176535383-2121ad3f-6164-4933-a493-b37f5f32f419.png)
+
+## Map generation and validation assessment
+
+After configuring the generation process, the designer can create a new map by clicking
+the "Generate" button (subfigure (a) above). Besides the produced map, the process also
+outputs a detailed generation log in Unity’s console, listing each selected guide and
+tentative pieces, as well as successful and unsuccessful snaps, allowing the designer to
+follow all the steps of the generation process.
+
+After the map is generated, the validation step is triggered, and a predefined number
+of navigation points are randomly placed on the map’s surface in order to obtain the
+validation metrics, namely the map's average relative connectivity, and the relative
+area of the largest fully-connected region. This information is also provided via a log
+in Unity's console (separate from the generation log).
+
+These metrics can be used to request a regeneration of the level if the average
+connectivity is below a certain threshold and/or the largest region does not represent
+a large enough relative area of the generated map. Additionally, the largest relative
+area can be used to define the playable area of the map, where new players or NPCs are
+spawned, for example.
+
+## Demo of an NPC traversing the map
+
+Having successfully generated a map, the designer can enter Unity's play mode, where an
+NPC traverses the map using the navigation points (initially created for map validation)
+as randomly selected waypoints. The NPC is placed in the largest fully-navigable area of
+the map, also determined during the validation procedure, thus avoiding getting stuck in
+poorly connected regions. While this demo is not useful in a real-world automatic
+generation process, it constitutes a visual aid for the designer to get a first-person
+awareness of the generated map. An example of this demo mode is shown in the top image
+in this page.
